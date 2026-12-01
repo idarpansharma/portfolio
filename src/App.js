@@ -21,6 +21,18 @@ import Particle from "./components/Particle";
 
 function App() {
   const [load, upadateLoad] = useState(true);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("portfolio-theme") || "dark";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -34,7 +46,7 @@ function App() {
     <Router>
       <Preloader load={load} />
       <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
         <ScrollToTop />
         <CustomCursor />
         <Particle />

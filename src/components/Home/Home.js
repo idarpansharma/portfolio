@@ -1,6 +1,6 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import homeLogo from "../../Assets/code.png";
+import Model3D from "./Model3D";
 import Home2 from "./Home2";
 import Type from "./Type";
 // import Techstack from "../About/Techstack";
@@ -35,12 +35,7 @@ function Home() {
             </Col>
 
             <Col md={5} style={{ paddingBottom: 20 }}>
-              <img
-                src={homeLogo}
-                alt="home pic"
-                className="img-fluid"
-                style={{  borderRadius:"25%"}}
-              />
+              <Model3D />
             </Col>
           </Row>
         </Container>

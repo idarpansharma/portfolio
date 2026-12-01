@@ -13,10 +13,11 @@ import {
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
 } from "react-icons/ai";
+import { FiSun, FiMoon } from "react-icons/fi";
 
 
 
-function NavBar() {
+function NavBar({ theme, toggleTheme }) {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
 
@@ -90,6 +91,26 @@ function NavBar() {
                 <CgGitFork style={{ fontSize: "1.2em" }} />{" "}
                 <AiFillStar style={{ fontSize: "1.1em" }} />
               </Button>
+            </Nav.Item>
+
+            <Nav.Item className="theme-toggle-item">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="theme-toggle-btn"
+                aria-label={
+                  theme === "dark"
+                    ? "Switch to light purple theme"
+                    : "Switch to dark purple theme"
+                }
+                title={
+                  theme === "dark"
+                    ? "Light Purple Theme"
+                    : "Dark Purple Theme"
+                }
+              >
+                {theme === "dark" ? <FiSun /> : <FiMoon />}
+              </button>
             </Nav.Item>
           </Nav>
         </Navbar.Collapse>

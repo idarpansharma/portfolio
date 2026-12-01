@@ -1,25 +1,63 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
 import macOs from "../../Assets/TechIcons/Apple MacOSX.svg";
 import chrome from "../../Assets/TechIcons/Google Chrome.svg";
 import vsCode from "../../Assets/TechIcons/vscode.svg";
 
+const GROUPS = [
+  {
+    title: "AI Development",
+    tools: [
+      "Antigravity",
+      "Claude Code",
+      "Cursor",
+      "Gemini CLI",
+      "Ollama",
+      "Hugging Face",
+      "Jupyter",
+    ],
+  },
+  {
+    title: "Build & Deploy",
+    tools: ["Docker", "Git & GitHub", "Postman", "Vercel", "AWS", "Linux / Bash"],
+  },
+  {
+    title: "Observability & Eval",
+    tools: ["LangSmith", "RAGAS", "Swagger / OpenAPI", "Chrome DevTools"],
+  },
+  {
+    title: "Daily Setup",
+    tools: [
+      { name: "VS Code", icon: vsCode },
+      { name: "macOS", icon: macOs },
+      { name: "Google Chrome", icon: chrome },
+      { name: "Notion" },
+    ],
+  },
+];
+
 function Toolstack() {
   return (
-    <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
-        <img src={macOs} alt="macOs" className="tech-icon-images" />
-        <div className="tech-icons-text">Mac OS</div>
-      </Col>
-      <Col xs={4} md={2} className="tech-icons ">
-        <img src={chrome} alt="Chrome" className="tech-icon-images" />
-        <div className="tech-icons-text">Google Chrome</div>
-      </Col>
-      <Col xs={4} md={2} className="tech-icons ">
-        <img src={vsCode} alt="vsCode" className="tech-icon-images" />
-        <div className="tech-icons-text">VS Code</div>
-      </Col>
-    </Row>
+    <div className="skill-groups">
+      {GROUPS.map((group) => (
+        <div className="skill-group" key={group.title}>
+          <h3 className="skill-group-title">{group.title}</h3>
+          <div className="skill-group-chips">
+            {group.tools.map((tool) => {
+              const name = typeof tool === "string" ? tool : tool.name;
+              const icon = typeof tool === "string" ? null : tool.icon;
+              return (
+                <span className="skill-chip" key={name}>
+                  {icon && (
+                    <img src={icon} alt="" className="skill-chip-icon" />
+                  )}
+                  {name}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 

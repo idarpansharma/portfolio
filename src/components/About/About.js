@@ -1,9 +1,9 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import Github from "./Github";
-import Techstack from "./Techstack";
+import TechBlogs from "./TechBlogs";
+import SkillGroups from "./SkillGroups";
+import Timeline from "./Timeline";
 import Aboutcard from "./AboutCard";
-import laptopImg from "../../Assets/about.png";
 import Toolstack from "./Toolstack";
 
 function About() {
@@ -31,21 +31,21 @@ function About() {
               style={{ paddingTop: "120px", paddingBottom: "50px" }}
               className="about-img"
             >
-              <img src={laptopImg} alt="about" className="img-fluid" />
+              <Timeline />
             </Col>
           </Row>
           <h1 className="project-heading">
             Professional <strong className="purple">Skillset </strong>
           </h1>
 
-          <Techstack />
+          <SkillGroups />
 
           <h1 className="project-heading">
             <strong className="purple">Tools</strong> I use
           </h1>
           <Toolstack />
 
-          <Github />
+          <TechBlogs />
         </Container>
       </Container>
     </>
