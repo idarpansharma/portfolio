@@ -122,6 +122,17 @@ function Model3D() {
     const handleLoad = () => {
       setProgress(100);
       setLoaded(true);
+
+      requestAnimationFrame(() => {
+        if (!viewer.availableAnimations?.includes("Natural Idle")) return;
+        try {
+          viewer.animationName = "Natural Idle";
+          viewer.currentTime = 0;
+          viewer.play();
+        } catch (error) {
+          console.warn("Could not start the avatar idle animation.", error);
+        }
+      });
     };
 
     const handlePointerDown = () => {
@@ -178,9 +189,9 @@ function Model3D() {
         disable-zoom
         autoplay
         interaction-prompt="none"
-        shadow-intensity="1.2"
-        shadow-softness="0.8"
-        exposure="1.15"
+        shadow-intensity="0.8"
+        shadow-softness="1"
+        exposure="1"
         environment-image="neutral"
         camera-orbit="0deg 78deg 82%"
         min-camera-orbit="auto 35deg auto"

@@ -100,13 +100,13 @@ function NavBar({ theme, toggleTheme }) {
                 className="theme-toggle-btn"
                 aria-label={
                   theme === "dark"
-                    ? "Switch to light purple theme"
-                    : "Switch to dark purple theme"
+                    ? "Switch to light beige theme"
+                    : "Switch to dark beige theme"
                 }
                 title={
                   theme === "dark"
-                    ? "Light Purple Theme"
-                    : "Dark Purple Theme"
+                    ? "Light Beige Theme"
+                    : "Dark Beige Theme"
                 }
               >
                 {theme === "dark" ? <FiSun /> : <FiMoon />}
